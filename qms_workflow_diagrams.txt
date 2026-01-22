@@ -1,0 +1,368 @@
+================================================================================
+QMS WORKFLOW DIAGRAMS - Templates for Your Presentation
+================================================================================
+
+Use these as templates to create your own diagrams in PowerPoint, Visio, or draw.io
+Remember: NO AI-generated content allowed - create these manually!
+
+================================================================================
+1. DEVIATION MANAGEMENT WORKFLOW
+================================================================================
+
+Production/Quality Staff
+           |
+           v
+    [DEVIATION DETECTED]
+           |
+           +--------------------+
+           | INITIAL ASSESSMENT |
+           | - Severity         |
+           | - Immediate action |
+           | - Notification     |
+           +--------------------+
+           |
+           v
+   Production Manager
+    Reviews & Approves
+           |
+           v
+      QA Officer
+   [INVESTIGATION STARTED]
+           |
+           +--------------------+
+           | ROOT CAUSE ANALYSIS|
+           | - 5 Why Analysis   |
+           | - Fishbone Diagram |
+           | - Data Review      |
+           +--------------------+
+           |
+           v
+   Quality Executive
+    [IMPACT ASSESSMENT]
+           |
+           +--------------------+
+           | DECISION POINT     |
+           | CAPA Required?     |
+           +--------------------+
+          /         \
+        YES          NO
+         |            |
+         v            v
+   [CAPA INITIATED]   [DEVIATION CLOSED]
+         |
+         v
+   [FOLLOW-UP ACTIONS]
+         |
+         v
+   [FINAL CLOSURE]
+
+================================================================================
+2. CAPA WORKFLOW
+================================================================================
+
+Deviation/Complaint
+       |
+       v
+[CAPA INITIATED]
+       |
+       +--------------------+
+       | RISK ASSESSMENT    |
+       | - Severity         |
+       | - Probability      |
+       | - Detection        |
+       +--------------------+
+       |
+       v
+Quality Executive
+[APPROVAL FOR CAPA]
+       |
+       +--------------------+
+       | ACTION PLANNING    |
+       | - Corrective       |
+       | - Preventive       |
+       | - Timeline         |
+       | - Responsibilities |
+       +--------------------+
+       |
+       v
+Production Manager
+[IMPLEMENTATION]
+       |
+       +--------------------+
+       | EFFECTIVENESS CHECK|
+       | - Metrics Review   |
+       | - Process Monitoring|
+       | - Audit Results    |
+       +--------------------+
+       |
+       v
+   QA Officer
+[CAPA CLOSURE DECISION]
+       |
+       +--------------------+
+       | FINAL APPROVAL     |
+       +--------------------+
+       |
+       v
+[CAPA CLOSED]
+
+================================================================================
+3. PRODUCT COMPLAINTS WORKFLOW
+================================================================================
+
+Customer/Field Report
+           |
+           v
+   [COMPLAINT RECEIVED]
+           |
+           +--------------------+
+           | INITIAL TRIAGE     |
+           | - Validity Check   |
+           | - Urgency Level    |
+           | - Initial Response |
+           +--------------------+
+           |
+           v
+    QA Officer
+[INVESTIGATION STARTED]
+           |
+           +--------------------+
+           | SAMPLE COLLECTION  |
+           | - Product Samples  |
+           | - Batch Records    |
+           | - Test Results     |
+           +--------------------+
+           |
+           v
+   [ROOT CAUSE ANALYSIS]
+           |
+           +--------------------+
+           | DECISION POINT     |
+           | Escalation Needed? |
+           +--------------------+
+          /         \
+        YES          NO
+         |            |
+         v            v
+[REGULATORY REPORTING]  [CUSTOMER RESPONSE]
+         |            |
+         v            v
+   Quality Executive    [COMPLAINT CLOSED]
+   [CAPA INITIATED]           |
+         |                    |
+         v                    v
+   [FOLLOW-UP ACTIONS]   [CUSTOMER SATISFACTION]
+         |                    |
+         v                    v
+   [FINAL RESOLUTION] --> [COMPLAINT CLOSED]
+
+================================================================================
+4. RECALL MANAGEMENT WORKFLOW
+================================================================================
+
+Quality/Regulatory Issue
+           |
+           v
+   [RECALL DECISION]
+           |
+           +--------------------+
+           | CLASSIFICATION     |
+           | - Class I, II, III |
+           | - Risk Assessment  |
+           | - Regulatory Review|
+           +--------------------+
+           |
+           v
+   Quality Executive
+[RECALL APPROVAL]
+           |
+           +--------------------+
+           | NOTIFICATION PLAN  |
+           | - FDA/Regulatory   |
+           | - Customers        |
+           | - Distributors     |
+           +--------------------+
+           |
+           v
+Production Manager
+[EXECUTION PHASE]
+           |
+           +--------------------+
+           | PRODUCT RETRIEVAL  |
+           | - Inventory Check  |
+           | - Distribution List|
+           | - Return Process   |
+           +--------------------+
+           |
+           v
+   [INVESTIGATION]
+           |
+           +--------------------+
+           | ROOT CAUSE ANALYSIS|
+           | - Manufacturing    |
+           | - Quality Control  |
+           | - Supply Chain     |
+           +--------------------+
+           |
+           v
+   [REGULATORY REPORTING]
+           |
+           +--------------------+
+           | RECALL CLOSURE     |
+           | - Effectiveness     |
+           | - Final Report     |
+           +--------------------+
+
+================================================================================
+5. ADVERSE EVENT REPORTING WORKFLOW
+================================================================================
+
+Healthcare Professional/Patient
+           |
+           v
+  [EVENT REPORT RECEIVED]
+           |
+           +--------------------+
+           | INITIAL ASSESSMENT |
+           | - Medical Review   |
+           | - Causality Check  |
+           | - Expectedness     |
+           +--------------------+
+           |
+           v
+   QA Officer
+[MEDICAL ASSESSMENT]
+           |
+           +--------------------+
+           | SEVERITY EVALUATION|
+           | - Mild/Moderate    |
+           | - Severe/Life-     |
+           |   threatening      |
+           +--------------------+
+           |
+           v
+Quality Executive
+[REPORTING DECISION]
+           |
+           +--------------------+
+           | REGULATORY REPORTING|
+           | - FDA MedWatch     |
+           | - EMA             |
+           | - Other Authorities|
+           +--------------------+
+           |
+           v
+   [FOLLOW-UP INVESTIGATION]
+           |
+           +--------------------+
+           | SIGNAL DETECTION   |
+           | - Pattern Analysis |
+           | - Trend Review     |
+           | - Risk Assessment  |
+           +--------------------+
+           |
+           v
+   [CASE CLOSURE]
+
+================================================================================
+6. SUPPLIER MANAGEMENT WORKFLOW
+================================================================================
+
+New/Existing Supplier
+           |
+           v
+  [SUPPLIER IDENTIFIED]
+           |
+           +--------------------+
+           | INITIAL EVALUATION |
+           | - Capability       |
+           | - Quality Systems  |
+           | - Regulatory Status|
+           +--------------------+
+           |
+           v
+   QA Officer
+[QUALIFICATION PROCESS]
+           |
+           +--------------------+
+           | DOCUMENT REVIEW    |
+           | - Quality Manual   |
+           | - Certificates     |
+           | - Test Methods     |
+           +--------------------+
+           |
+           v
+   [SITE AUDIT]
+           |
+           +--------------------+
+           | ON-SITE ASSESSMENT |
+           | - Facilities       |
+           | - Equipment        |
+           | - Personnel        |
+           +--------------------+
+           |
+           v
+Quality Executive
+[SUPPLIER APPROVAL]
+           |
+           +--------------------+
+           | QUALITY AGREEMENT  |
+           | - Specifications   |
+           | - Testing Requirements|
+           | - Change Control   |
+           +--------------------+
+           |
+           v
+Production Manager
+[PERFORMANCE MONITORING]
+           |
+           +--------------------+
+           | ONGOING EVALUATION |
+           | - Quality Metrics  |
+           | - Delivery         |
+           | - Communication    |
+           +--------------------+
+           |
+           v
+   [PERIODIC RE-QUALIFICATION]
+
+================================================================================
+VISUAL CREATION TIPS
+================================================================================
+
+1. COLORS TO USE:
+   - Blue: Quality/Regulatory activities
+   - Green: Production activities
+   - Yellow: Decision points
+   - Red: Critical/escalation paths
+
+2. SHAPES:
+   - Rectangles: Process steps
+   - Diamonds: Decision points
+   - Circles: Start/End points
+   - Arrows: Flow direction
+
+3. LABELING:
+   - Clear, concise step names
+   - Role responsible for each step
+   - Key documents/forms involved
+
+4. TOOLS:
+   - Microsoft PowerPoint (SmartArt)
+   - Google Drawings
+   - Draw.io (free online)
+   - Hand-drawn on paper (scan clearly)
+
+================================================================================
+PRESENTATION FLOW
+================================================================================
+
+For each module, show:
+1. Overview slide with module purpose
+2. Detailed workflow diagram
+3. Real-world example (API)
+4. Real-world example (Raw Material)
+5. Role perspectives comparison
+6. Key takeaways
+
+Time allocation: 2-3 minutes per module

@@ -1,0 +1,20 @@
+# Core FastAPI dependencies
+fastapi
+uvicorn[standard]
+pydantic
+
+# Database
+sqlalchemy
+alembic
+psycopg2-binary
+
+# AI/ML Dependencies (simplified for demo)
+langchain
+langchain-groq
+
+# Utilities
+python-dotenv
+httpx
+
+# Development
+pytest

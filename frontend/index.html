@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-First CRM - HCP Interaction Logger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: #4f46e5;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .chat-container {
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages {
+            flex: 1;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            overflow-y: auto;
+            background: #f9fafb;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+
+        .message.user {
+            background: #4f46e5;
+            color: white;
+            margin-left: auto;
+        }
+
+        .message.assistant {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+        }
+
+        .chat-input button {
+            padding: 12px 20px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .results-panel {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 4px solid #4f46e5;
+        }
+
+        .results-panel h3 {
+            color: #4f46e5;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .result-item {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .result-item strong {
+            color: #374151;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .result-item span {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            border-bottom-color: #4f46e5;
+            color: #4f46e5;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            margin-right: 8px;
+        }
+
+        .ai-tools-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .ai-tool {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .ai-tool h4 {
+            color: #4f46e5;
+            margin-bottom: 8px;
+        }
+
+        .ai-tool p {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .capabilities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .capability {
+            background: #e0e7ff;
+            color: #4f46e5;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 AI-First CRM</h1>
+            <p>Healthcare Professional Interaction Logger</p>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('structured')">Structured Form</div>
+            <div class="tab" onclick="switchTab('ai-fill')">AI Form Filler</div>
+            <div class="tab" onclick="switchTab('chat')">Chat-Based Logging</div>
+            <div class="tab" onclick="switchTab('tools')">AI Tools</div>
+        </div>
+
+        <div id="structured" class="tab-content active">
+            <div class="main-content">
+                <div class="card">
+                    <h2>📝 Log New Interaction</h2>
+                    <form id="interactionForm">
+                        <div class="form-group">
+                            <label for="hcpName">HCP Name *</label>
+                            <input type="text" id="hcpName" placeholder="Dr. Sarah Johnson" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="specialty">Specialty *</label>
+                            <select id="specialty" required>
+                                <option value="">Select Specialty</option>
+                                <option value="cardiology">Cardiology</option>
+                                <option value="dermatology">Dermatology</option>
+                                <option value="endocrinology">Endocrinology</option>
+                                <option value="oncology">Oncology</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interactionType">Interaction Type *</label>
+                            <select id="interactionType" required>
+                                <option value="">Select Type</option>
+                                <option value="in_person">In Person</option>
+                                <option value="phone">Phone</option>
+                                <option value="video">Video Call</option>
+                                <option value="email">Email</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" placeholder="City Hospital, Conference Room A">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="duration">Duration (minutes)</label>
+                            <input type="number" id="duration" placeholder="30">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes">Interaction Notes *</label>
+                            <textarea id="notes" placeholder="Describe the interaction, key discussion points, HCP feedback, products discussed, etc." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn">🚀 Process with AI</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>🤖 AI Processing Results</h2>
+                    <div id="resultsContainer">
+                        <p style="color: #6b7280; text-align: center; margin: 40px 0;">
+                            Submit an interaction to see AI-powered analysis
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="ai-fill" class="tab-content">
+            <div class="main-content">
+                <div class="card">
+                    <h2>🤖 AI Form Filler</h2>
+                    <p style="color: #6b7280; margin-bottom: 20px;">
+                        Describe your HCP interaction in natural language, and AI will automatically extract and fill all form details.
+                    </p>
+
+                    <div class="form-group">
+                        <label for="aiInput">📝 Describe Your Interaction</label>
+                        <textarea id="aiInput" placeholder="Example: I met with Dr. Sarah Johnson, a cardiologist at City Hospital. We discussed Product A clinical trial results - very positive feedback! The meeting lasted about 45 minutes in the cardiology department." rows="6"></textarea>
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <button onclick="processWithAI()" class="btn" style="width: 100%; margin-bottom: 10px;">🎯 Process & Auto-Fill Form</button>
+                        <button onclick="clearAIInput()" class="btn" style="width: 100%; background: #6b7280;">🗑️ Clear Input</button>
+                    </div>
+
+                    <div style="background: #f0f8ff; padding: 15px; border-radius: 8px; border-left: 4px solid #3b82f6;">
+                        <h4 style="color: #1e40af; margin: 0 0 10px 0;">💡 How to Use:</h4>
+                        <ul style="color: #374151; margin: 0; padding-left: 20px; line-height: 1.6;">
+                            <li><strong>Paste or type</strong> your interaction notes/details</li>
+                            <li><strong>Include</strong> HCP name, specialty, location, duration</li>
+                            <li><strong>Mention</strong> products discussed and outcomes</li>
+                            <li><strong>Click Process</strong> to auto-fill the structured form</li>
+                            <li><strong>Review & Submit</strong> from the "Structured Form" tab</li>
+                        </ul>
+
+                        <h4 style="color: #1e40af; margin: 15px 0 10px 0;">📋 Example Inputs:</h4>
+                        <div style="background: #ffffff; padding: 10px; border-radius: 4px; margin-bottom: 8px; font-size: 0.9rem;">
+                            <strong>Meeting:</strong> "Met Dr. Johnson, cardiologist at City Hospital. Discussed Product A trials - excellent results! Meeting lasted 45 minutes."
+                        </div>
+                        <div style="background: #ffffff; padding: 10px; border-radius: 4px; margin-bottom: 8px; font-size: 0.9rem;">
+                            <strong>Phone Call:</strong> "Called Dr. Martinez, oncologist. Talked about Treatment Y side effects. He was concerned but interested. Call lasted 25 minutes."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>🔍 AI Extraction Preview</h2>
+                    <div id="aiPreviewContainer">
+                        <p style="color: #6b7280; text-align: center; margin: 40px 0;">
+                            Enter interaction details above and click "Process & Auto-Fill Form" to see AI extraction preview
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="chat" class="tab-content">
+            <div class="main-content">
+                <div class="card">
+                    <h2>💬 Chat-Based Interaction Logger</h2>
+                    <div class="chat-container">
+                        <div id="chatMessages" class="chat-messages">
+                            <div class="message assistant">
+                                <strong>🤖 AI Assistant:</strong><br>
+                                Hello! I'm your AI-powered interaction logger. Describe your HCP meeting conversationally,
+                                and I'll automatically extract the details and fill out the structured form above.<br><br>
+                                <strong>💡 Try saying something like:</strong><br>
+                                "I just met with Dr. Sarah Johnson, a cardiologist at City Hospital. We discussed Product A clinical trial results - very positive feedback!"
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="chatInput" placeholder="Describe your interaction..." onkeypress="handleChatKeyPress(event)">
+                            <button onclick="sendChatMessage()">Send & Auto-Fill Form</button>
+                        </div>
+                        <div style="margin-top: 10px; font-size: 0.9rem; color: #6b7280; text-align: center;">
+                            💡 <strong>Example:</strong> "I met with Dr. Sarah Johnson, cardiologist at City Hospital. We discussed Product A clinical trials - great feedback! Meeting lasted 45 minutes."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>📊 Real-Time AI Analysis</h2>
+                    <div id="chatResultsContainer">
+                        <p style="color: #6b7280; text-align: center; margin: 40px 0;">
+                            Start chatting to see live AI analysis
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tools" class="tab-content">
+            <div class="card">
+                <h2>🛠️ LangGraph AI Tools Orchestration</h2>
+                <p style="margin-bottom: 20px; color: #6b7280;">
+                    The LangGraph agent orchestrates 5+ specialized AI tools in sequence to provide
+                    comprehensive interaction analysis and management.
+                </p>
+
+                <div class="ai-tools-list">
+                    <div class="ai-tool">
+                        <h4>🔍 Log Interaction Tool</h4>
+                        <p>AI-powered summarization and entity extraction from interaction notes</p>
+                        <div class="capabilities">
+                            <span class="capability">summarization</span>
+                            <span class="capability">entity extraction</span>
+                            <span class="capability">context analysis</span>
+                        </div>
+                    </div>
+
+                    <div class="ai-tool">
+                        <h4>✏️ Edit Interaction Tool</h4>
+                        <p>AI-assisted interaction editing and refinement</p>
+                        <div class="capabilities">
+                            <span class="capability">content editing</span>
+                            <span class="capability">consistency check</span>
+                            <span class="capability">improvement suggestions</span>
+                        </div>
+                    </div>
+
+                    <div class="ai-tool">
+                        <h4>😊 Sentiment Analysis Tool</h4>
+                        <p>Analyze interaction sentiment and tone</p>
+                        <div class="capabilities">
+                            <span class="capability">sentiment scoring</span>
+                            <span class="capability">tone analysis</span>
+                            <span class="capability">emotional context</span>
+                        </div>
+                    </div>
+
+                    <div class="ai-tool">
+                        <h4>📅 Follow-up Recommendation Tool</h4>
+                        <p>Suggest next steps and follow-up actions</p>
+                        <div class="capabilities">
+                            <span class="capability">action planning</span>
+                            <span class="capability">priority suggestions</span>
+                            <span class="capability">timeline creation</span>
+                        </div>
+                    </div>
+
+                    <div class="ai-tool">
+                        <h4>⚖️ Compliance Check Tool</h4>
+                        <p>Ensure regulatory compliance in interactions</p>
+                        <div class="capabilities">
+                            <span class="capability">regulation check</span>
+                            <span class="capability">flag detection</span>
+                            <span class="capability">compliance reporting</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; padding: 20px; background: #f8fafc; border-radius: 8px;">
+                    <h3 style="color: #4f46e5; margin-bottom: 15px;">🎭 LangGraph Orchestration Flow</h3>
+                    <ol style="color: #374151; line-height: 1.6;">
+                        <li><strong>1. Log Interaction:</strong> Extract entities and create initial summary</li>
+                        <li><strong>2. Sentiment Analysis:</strong> Analyze tone and emotional context</li>
+                        <li><strong>3. Compliance Check:</strong> Verify regulatory compliance</li>
+                        <li><strong>4. Follow-up Planning:</strong> Generate action recommendations</li>
+                        <li><strong>5. Content Editing:</strong> Refine and improve the final interaction record</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock AI processing functions (simulate LangGraph agent)
+        function mockAIAnalysis(interactionData) {
+            const summary = `AI Summary: Met with ${interactionData.hcpName}, ${interactionData.specialty} specialist. ${interactionData.notes.substring(0, 100)}...`;
+
+            const entities = {
+                hcp_details: [interactionData.hcpName.split(' ')[0], interactionData.specialty],
+                products_discussed: ["Product A", "Treatment X"],
+                key_topics: ["clinical outcomes", "patient care"],
+                location: interactionData.location || "Medical facility",
+                duration: interactionData.duration || "30 minutes"
+            };
+
+            const sentimentScore = Math.random() * 0.4 + 0.6; // 0.6-1.0 range
+            const complianceFlags = [];
+            const suggestions = [
+                "Schedule follow-up meeting in 2 weeks",
+                "Send product information packet",
+                "Share clinical trial data"
+            ];
+
+            return {
+                summary,
+                entities,
+                sentimentScore: sentimentScore.toFixed(2),
+                complianceFlags,
+                suggestions
+            };
+        }
+
+        function mockChatAnalysis(message) {
+            // Extract form details from the message using AI
+            const extractedData = extractFormDetailsFromMessage(message);
+
+            return {
+                response: `AI Assistant: I've analyzed your interaction and extracted the key details. I've automatically filled out the structured form above with the information I found. Please review and add any missing details.`,
+                analysis: {
+                    entities_found: extractedData.entities_found,
+                    sentiment: extractedData.sentiment,
+                    compliance_status: extractedData.compliance_status,
+                    suggestions: extractedData.suggestions
+                },
+                formData: extractedData.formData
+            };
+        }
+
+        function extractFormDetailsFromMessage(message) {
+            const lowerMessage = message.toLowerCase();
+
+            // Extract HCP Name
+            let hcpName = "";
+            const hcpPatterns = [
+                /dr\.?\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)*)/i,
+                /doctor\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)*)/i,
+                /met with\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)*)/i,
+                /spoke with\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)*)/i
+            ];
+
+            for (const pattern of hcpPatterns) {
+                const match = message.match(pattern);
+                if (match) {
+                    hcpName = match[1].trim();
+                    break;
+                }
+            }
+
+            // Extract Specialty
+            let specialty = "";
+            const specialties = {
+                "cardiology": "cardiology",
+                "cardiologist": "cardiology",
+                "dermatology": "dermatology",
+                "dermatologist": "dermatology",
+                "endocrinology": "endocrinology",
+                "endocrinologist": "endocrinology",
+                "oncology": "oncology",
+                "oncologist": "oncology",
+                "neurology": "neurology",
+                "neurologist": "neurology",
+                "psychiatry": "psychiatry",
+                "psychiatrist": "psychiatry",
+                "rheumatology": "rheumatology",
+                "rheumatologist": "rheumatology"
+            };
+
+            for (const [key, value] of Object.entries(specialties)) {
+                if (lowerMessage.includes(key)) {
+                    specialty = value;
+                    break;
+                }
+            }
+
+            // Extract Interaction Type
+            let interactionType = "";
+            if (lowerMessage.includes("meeting") || lowerMessage.includes("met in person") || lowerMessage.includes("face to face")) {
+                interactionType = "in_person";
+            } else if (lowerMessage.includes("phone") || lowerMessage.includes("called") || lowerMessage.includes("phone call")) {
+                interactionType = "phone";
+            } else if (lowerMessage.includes("video") || lowerMessage.includes("zoom") || lowerMessage.includes("teams")) {
+                interactionType = "video";
+            } else if (lowerMessage.includes("email") || lowerMessage.includes("emailed")) {
+                interactionType = "email";
+            }
+
+            // Extract Location
+            let location = "";
+            const locationPatterns = [
+                /at\s+([^,.]+?)(?:hospital|clinic|center|office)/i,
+                /(?:hospital|clinic|center|office)\s+([^,.]+?)(?:[,.\n]|$)/i,
+                /location:\s*([^,\n]+)/i
+            ];
+
+            for (const pattern of locationPatterns) {
+                const match = message.match(pattern);
+                if (match) {
+                    location = match[1].trim();
+                    break;
+                }
+            }
+
+            // Extract Duration
+            let duration = "";
+            const durationMatch = message.match(/(\d+)\s*min/i);
+            if (durationMatch) {
+                duration = durationMatch[1];
+            }
+
+            // Extract Products
+            const products = [];
+            const productPatterns = ["product a", "product b", "treatment x", "treatment y", "medication"];
+            productPatterns.forEach(product => {
+                if (lowerMessage.includes(product)) {
+                    products.push(product.charAt(0).toUpperCase() + product.slice(1));
+                }
+            });
+
+            // Generate notes from the message
+            let notes = message;
+
+            // Determine sentiment
+            let sentiment = "neutral";
+            if (lowerMessage.includes("positive") || lowerMessage.includes("great") || lowerMessage.includes("excellent") ||
+                lowerMessage.includes("successful") || lowerMessage.includes("good feedback")) {
+                sentiment = "positive";
+            } else if (lowerMessage.includes("concerned") || lowerMessage.includes("issues") || lowerMessage.includes("problems") ||
+                lowerMessage.includes("challenges") || lowerMessage.includes("difficult")) {
+                sentiment = "negative";
+            }
+
+            return {
+                formData: {
+                    hcpName: hcpName,
+                    specialty: specialty,
+                    interactionType: interactionType,
+                    location: location,
+                    duration: duration,
+                    notes: notes
+                },
+                entities_found: [`HCP: ${hcpName || "Not found"}`, `Products: ${products.join(", ") || "None"}`, `Specialty: ${specialty || "Not specified"}`],
+                sentiment: sentiment,
+                compliance_status: "compliant",
+                suggestions: [
+                    hcpName ? "HCP name extracted and filled" : "Please specify the HCP name",
+                    specialty ? "Specialty identified" : "Please specify the medical specialty",
+                    interactionType ? "Interaction type detected" : "Please specify how you interacted",
+                    location ? "Location extracted" : "Please add the interaction location",
+                    "Review auto-filled form and add any missing details"
+                ]
+            };
+        }
+
+        function autoFillForm(formData) {
+            // Auto-fill the structured form with extracted data
+            if (formData.hcpName) document.getElementById('hcpName').value = formData.hcpName;
+            if (formData.specialty) document.getElementById('specialty').value = formData.specialty;
+            if (formData.interactionType) document.getElementById('interactionType').value = formData.interactionType;
+            if (formData.location) document.getElementById('location').value = formData.location;
+            if (formData.duration) document.getElementById('duration').value = formData.duration;
+            if (formData.notes) document.getElementById('notes').value = formData.notes;
+
+            // Switch to structured form tab to show the filled form
+            switchTab('structured');
+
+            // Add visual feedback
+            const formCard = document.querySelector('#structured .card');
+            formCard.style.borderLeft = '4px solid #10b981';
+            formCard.style.boxShadow = '0 10px 30px rgba(16, 185, 129, 0.1)';
+
+            // Add notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #10b981;
+                color: white;
+                padding: 12px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.innerHTML = '✅ Form auto-filled with AI-extracted details!';
+            document.body.appendChild(notification);
+
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+
+            // Add CSS animations
+            if (!document.getElementById('autoFillStyles')) {
+                const styles = document.createElement('style');
+                styles.id = 'autoFillStyles';
+                styles.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(styles);
+            }
+        }
+
+        // Form handling
+        document.getElementById('interactionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitButton = this.querySelector('button[type="submit"]');
+            const originalText = submitButton.innerHTML;
+            submitButton.innerHTML = '🚀 Submitting...';
+            submitButton.disabled = true;
+
+            try {
+                const formData = {
+                    hcp_name: document.getElementById('hcpName').value,
+                    hcp_specialty: document.getElementById('specialty').value,
+                    interaction_type: document.getElementById('interactionType').value,
+                    location: document.getElementById('location').value,
+                    duration_minutes: parseInt(document.getElementById('duration').value) || 30,
+                    notes: document.getElementById('notes').value,
+                    products_discussed: [], // Could be extracted from AI results
+                    key_topics: [], // Could be extracted from AI results
+                    sentiment: "neutral", // Could be extracted from AI results
+                    follow_up_needed: false, // Could be extracted from AI results
+                    follow_up_timeline: "",
+                    representative_id: "demo_user",
+                    ai_processed: true
+                };
+
+                // Validate required fields
+                if (!formData.hcp_name.trim()) {
+                    throw new Error("HCP Name is required");
+                }
+                if (!formData.notes.trim()) {
+                    throw new Error("Interaction notes are required");
+                }
+
+                // Submit to backend
+                const response = await fetch('http://localhost:8001/api/v1/interactions/auto-fill-submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.detail || `Submission failed: ${response.status}`);
+                }
+
+                const result = await response.json();
+
+                // Show success message
+                showNotification('✅ Interaction submitted successfully!', 'success');
+
+                // Display results with submitted data
+                displaySubmissionResults(result);
+
+                // Clear form
+                this.reset();
+
+                // Clear any AI preview
+                document.getElementById('aiPreviewContainer').innerHTML = `
+                    <p style="color: #6b7280; text-align: center; margin: 40px 0;">
+                        Enter interaction details above and click "Process & Auto-Fill Form" to see AI extraction preview
+                    </p>
+                `;
+
+            } catch (error) {
+                console.error('Form submission error:', error);
+                showNotification(`❌ Submission failed: ${error.message}`, 'error');
+            } finally {
+                submitButton.innerHTML = originalText;
+                submitButton.disabled = false;
+            }
+        });
+
+        function displayResults(results) {
+            const container = document.getElementById('resultsContainer');
+            container.innerHTML = `
+                <div class="results-panel">
+                    <h3>📝 AI-Generated Summary</h3>
+                    <p style="margin-bottom: 20px; color: #374151;">${results.summary}</p>
+
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <strong>Sentiment Score</strong>
+                            <span>${results.sentimentScore}/1.0</span>
+                        </div>
+                        <div class="result-item">
+                            <strong>Compliance Status</strong>
+                            <span style="color: #10b981;">✓ Compliant</span>
+                        </div>
+                        <div class="result-item">
+                            <strong>Entities Extracted</strong>
+                            <span>${Object.keys(results.entities).length} categories</span>
+                        </div>
+                        <div class="result-item">
+                            <strong>Action Items</strong>
+                            <span>${results.suggestions.length} suggestions</span>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 25px;">🎯 Suggested Actions</h3>
+                    <ul style="color: #374151; line-height: 1.6;">
+                        ${results.suggestions.map(item => `<li>• ${item}</li>`).join('')}
+                    </ul>
+
+                    <h3 style="margin-top: 25px;">🏷️ Extracted Entities</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                        ${Object.entries(results.entities).map(([key, value]) =>
+                            `<div style="background: #f3f4f6; padding: 10px; border-radius: 6px;">
+                                <strong style="color: #4f46e5;">${key.replace('_', ' ').toUpperCase()}</strong><br>
+                                <span style="color: #6b7280;">${Array.isArray(value) ? value.join(', ') : value}</span>
+                            </div>`
+                        ).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function displaySubmissionResults(result) {
+            const container = document.getElementById('resultsContainer');
+            container.innerHTML = `
+                <div class="results-panel" style="border-left-color: #10b981;">
+                    <h3 style="color: #065f46;">✅ Interaction Submitted Successfully!</h3>
+                    <p style="margin-bottom: 20px; color: #374151;">Your interaction has been saved to the database with ID: <strong>${result.id}</strong></p>
+
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <strong>HCP</strong>
+                            <span>${result.entities_extracted?.hcp_name || 'N/A'}</span>
+                        </div>
+                        <div class="result-item">
+                            <strong>Interaction Type</strong>
+                            <span>${result.interaction_type}</span>
+                        </div>
+                        <div class="result-item">
+                            <strong>Status</strong>
+                            <span style="color: #10b981;">${result.status}</span>
+                        </div>
+                        <div class="result-item">
+                            <strong>Created</strong>
+                            <span>${new Date(result.created_at).toLocaleString()}</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px; padding: 15px; background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border-radius: 8px;">
+                        <strong style="color: #065f46;">🎯 What's Next?</strong><br>
+                        <span style="color: #047857;">• Your interaction is now stored and ready for compliance review<br>• AI analysis results are saved with the interaction<br>• You can view all interactions in the interactions list</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Chat functionality
+        async function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            // Add user message
+            addMessage('user', message);
+
+            // Show typing indicator
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message assistant';
+            typingDiv.innerHTML = '<strong>🤖 AI Assistant:</strong><br><em>Processing your interaction...</em>';
+            document.getElementById('chatMessages').appendChild(typingDiv);
+
+            try {
+                // Call the backend API
+                const response = await fetch('http://localhost:8001/api/v1/form-filler/auto-fill', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        input_text: message,
+                        user_id: 'chat_user'
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API call failed: ${response.status}`);
+                }
+
+                const result = await response.json();
+
+                // Remove typing indicator
+                typingDiv.remove();
+
+                if (result.success) {
+                    // Convert backend form data to frontend format
+                    const formData = {
+                        hcpName: result.form_data.hcp_name,
+                        specialty: result.form_data.hcp_specialty,
+                        interactionType: result.form_data.interaction_type,
+                        location: result.form_data.location,
+                        duration: result.form_data.duration_minutes,
+                        notes: result.form_data.notes
+                    };
+
+                    // Create AI response
+                    const aiResponse = `AI Assistant: I've analyzed your interaction and extracted the key details. I found HCP: ${formData.hcpName || 'Not detected'}, Specialty: ${formData.hcpSpecialty || 'Not detected'}, Interaction: ${formData.interactionType || 'Not detected'}. I've automatically filled out the structured form above with all the details I found. Please review and add any missing details.`;
+
+                    // Add AI response
+                    addMessage('assistant', aiResponse);
+
+                    // Display chat results with AI data
+                    displayChatResultsWithAI(result);
+
+                    // Auto-fill the structured form
+                    autoFillForm(formData);
+
+                } else {
+                    throw new Error('AI processing failed');
+                }
+
+            } catch (error) {
+                console.error('Chat AI processing error:', error);
+                typingDiv.remove();
+                addMessage('assistant', 'AI Assistant: Sorry, I encountered an error processing your message. Please try again or use the AI Form Filler tab instead.');
+            }
+
+            // Clear input
+            input.value = '';
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        function addMessage(type, content) {
+            const messages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.innerHTML = type === 'assistant' ? content : `<strong>You:</strong><br>${content}`;
+            messages.appendChild(messageDiv);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function displayChatResultsWithAI(result) {
+            const container = document.getElementById('chatResultsContainer');
+            const formData = result.form_data;
+
+            container.innerHTML = `
+                <div class="results-panel">
+                    <h3>🔍 Real-Time AI Analysis</h3>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <strong>Entities Extracted</strong>
+                            <span>${Object.keys(result.extracted_entities).length} categories</span>
+                        </div>
+                        <div class="result-item">
+                            <strong>Sentiment</strong>
+                            <span style="color: ${formData.sentiment === 'positive' ? '#10b981' : formData.sentiment === 'negative' ? '#ef4444' : '#6b7280'};">${formData.sentiment}</span>
+                        </div>
+                        <div class="result-item">
+                            <strong>Confidence</strong>
+                            <span>${Math.round(result.confidence_score * 100)}%</span>
+                        </div>
+                        <div class="result-item">
+                            <strong>Form Auto-filled</strong>
+                            <span style="color: #10b981;">✅ Yes</span>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 20px;">📋 Extracted Details</h3>
+                    <div style="background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                        <div style="margin-bottom: 8px;"><strong>HCP:</strong> ${formData.hcp_name || 'Not detected'}</div>
+                        <div style="margin-bottom: 8px;"><strong>Specialty:</strong> ${formData.hcp_specialty || 'Not detected'}</div>
+                        <div style="margin-bottom: 8px;"><strong>Interaction:</strong> ${formData.interaction_type ? formData.interaction_type.replace('_', ' ') : 'Not detected'}</div>
+                        <div style="margin-bottom: 8px;"><strong>Location:</strong> ${formData.location || 'Not detected'}</div>
+                        <div style="margin-bottom: 8px;"><strong>Duration:</strong> ${formData.duration_minutes ? formData.duration_minutes + ' minutes' : 'Not detected'}</div>
+                        <div style="margin-bottom: 8px;"><strong>Products:</strong> ${formData.products_discussed && formData.products_discussed.length > 0 ? formData.products_discussed.join(', ') : 'None'}</div>
+                        <div style="margin-bottom: 8px;"><strong>Follow-up:</strong> ${formData.follow_up_needed ? 'Yes (' + formData.follow_up_timeline + ')' : 'No'}</div>
+                    </div>
+
+                    <h3 style="margin-top: 20px;">💡 AI Suggestions</h3>
+                    <ul style="color: #374151; line-height: 1.6;">
+                        <li>• HCP name ${formData.hcp_name ? 'extracted and filled' : 'not detected - please specify'}</li>
+                        <li>• Medical specialty ${formData.hcp_specialty ? 'identified' : 'not detected - please specify'}</li>
+                        <li>• Interaction type ${formData.interaction_type ? 'detected' : 'not detected - please specify'}</li>
+                        <li>• Location ${formData.location ? 'extracted' : 'not found - please add'}</li>
+                        <li>• Review auto-filled form and add any missing details</li>
+                        ${formData.follow_up_needed ? '<li>• Follow-up recommended: ' + formData.follow_up_timeline + '</li>' : ''}
+                    </ul>
+
+                    <div style="margin-top: 20px; padding: 15px; background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%); border-radius: 8px; border-left: 4px solid #3b82f6;">
+                        <strong style="color: #1e40af;">📝 Next Step:</strong> Check the "Structured Form" tab above - I've automatically filled in all the details I extracted from your message!
+                    </div>
+                </div>
+            `;
+        }
+
+        // AI Form Filler functions
+        async function processWithAI() {
+            const input = document.getElementById('aiInput');
+            const text = input.value.trim();
+
+            if (!text) {
+                alert('Please enter interaction details first!');
+                return;
+            }
+
+            // Show loading state
+            const button = document.querySelector('#ai-fill button[onclick="processWithAI()"]');
+            const originalText = button.innerHTML;
+            button.innerHTML = '🤖 Processing...';
+            button.disabled = true;
+
+            try {
+                // Call the backend API
+                const response = await fetch('http://localhost:8001/api/v1/form-filler/auto-fill', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        input_text: text,
+                        user_id: 'demo_user'
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API call failed: ${response.status}`);
+                }
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Convert backend form data to frontend format
+                    const formData = {
+                        hcpName: result.form_data.hcp_name,
+                        specialty: result.form_data.hcp_specialty,
+                        interactionType: result.form_data.interaction_type,
+                        location: result.form_data.location,
+                        duration: result.form_data.duration_minutes,
+                        notes: result.form_data.notes
+                    };
+
+                    // Show preview with AI results
+                    showAIPreviewWithAI(result, text);
+
+                    // Auto-fill the structured form
+                    autoFillForm(formData);
+
+                    // Add success message
+                    showNotification('✅ AI successfully extracted and filled form details!', 'success');
+                } else {
+                    throw new Error('AI processing failed');
+                }
+
+            } catch (error) {
+                console.error('AI processing error:', error);
+                showNotification('❌ Failed to process with AI. Please try again.', 'error');
+            } finally {
+                // Restore button state
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        }
+
+        function clearAIInput() {
+            document.getElementById('aiInput').value = '';
+            document.getElementById('aiPreviewContainer').innerHTML = `
+                <p style="color: #6b7280; text-align: center; margin: 40px 0;">
+                    Enter interaction details above and click "Process & Auto-Fill Form" to see AI extraction preview
+                </p>
+            `;
+        }
+
+        function showAIPreviewWithAI(result, originalText) {
+            const container = document.getElementById('aiPreviewContainer');
+            const formData = result.form_data;
+
+            container.innerHTML = `
+                <div class="results-panel" style="margin-bottom: 20px;">
+                    <h3>📝 Original Input</h3>
+                    <p style="background: #f9fafb; padding: 12px; border-radius: 6px; font-style: italic;">"${originalText}"</p>
+                </div>
+
+                <div class="results-grid" style="margin-bottom: 20px;">
+                    <div class="result-item">
+                        <strong>👨‍⚕️ HCP Name</strong>
+                        <span>${formData.hcp_name || 'Not found'}</span>
+                    </div>
+                    <div class="result-item">
+                        <strong>🏥 Specialty</strong>
+                        <span>${formData.hcp_specialty || 'Not found'}</span>
+                    </div>
+                    <div class="result-item">
+                        <strong>💬 Interaction Type</strong>
+                        <span>${formData.interaction_type ? formData.interaction_type.replace('_', ' ').toUpperCase() : 'Not detected'}</span>
+                    </div>
+                    <div class="result-item">
+                        <strong>📍 Location</strong>
+                        <span>${formData.location || 'Not found'}</span>
+                    </div>
+                    <div class="result-item">
+                        <strong>⏱️ Duration</strong>
+                        <span>${formData.duration_minutes ? formData.duration_minutes + ' minutes' : 'Not found'}</span>
+                    </div>
+                    <div class="result-item">
+                        <strong>😊 Sentiment</strong>
+                        <span style="color: ${formData.sentiment === 'positive' ? '#10b981' : formData.sentiment === 'negative' ? '#ef4444' : '#6b7280'};">${formData.sentiment || 'neutral'}</span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3>🏷️ Extracted Entities</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                        <div style="background: #f3f4f6; padding: 10px; border-radius: 6px;">
+                            <strong style="color: #4f46e5;">Products Discussed</strong><br>
+                            <span style="color: #6b7280;">${formData.products_discussed && formData.products_discussed.length > 0 ? formData.products_discussed.join(', ') : 'None detected'}</span>
+                        </div>
+                        <div style="background: #f3f4f6; padding: 10px; border-radius: 6px;">
+                            <strong style="color: #4f46e5;">Key Topics</strong><br>
+                            <span style="color: #6b7280;">${formData.key_topics && formData.key_topics.length > 0 ? formData.key_topics.join(', ') : 'None detected'}</span>
+                        </div>
+                        <div style="background: #f3f4f6; padding: 10px; border-radius: 6px;">
+                            <strong style="color: #4f46e5;">Follow-up Needed</strong><br>
+                            <span style="color: #6b7280;">${formData.follow_up_needed ? 'Yes - ' + formData.follow_up_timeline : 'No'}</span>
+                        </div>
+                        <div style="background: #f3f4f6; padding: 10px; border-radius: 6px;">
+                            <strong style="color: #4f46e5;">Confidence Score</strong><br>
+                            <span style="color: #6b7280;">${Math.round(result.confidence_score * 100)}%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); padding: 15px; border-radius: 8px; border-left: 4px solid #10b981;">
+                    <strong style="color: #065f46;">✅ Auto-Fill Complete!</strong><br>
+                    <span style="color: #047857;">The structured form has been automatically filled with these extracted details. Switch to the "Structured Form" tab to review and submit.</span>
+                </div>
+            `;
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#10b981' : '#ef4444'};
+                color: white;
+                padding: 12px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+                max-width: 400px;
+            `;
+            notification.innerHTML = message;
+            document.body.appendChild(notification);
+
+            // Remove notification after 4 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 4000);
+        }
+
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab');
+            tabButtons.forEach(button => button.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Initialize
+        console.log('🚀 AI-First CRM Frontend Loaded');
+        console.log('🤖 LangGraph Agent: 5 AI tools ready for orchestration');
+        console.log('📱 Frontend supports: structured forms, AI auto-fill, and chat-based logging');
+        console.log('🎯 New Feature: AI Form Filler - paste details and auto-populate forms!');
+    </script>
+</body>
+
+</html>

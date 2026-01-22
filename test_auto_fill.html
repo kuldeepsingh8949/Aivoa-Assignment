@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Auto-Fill Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .demo-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .example {
+            background: #f0f8ff;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+
+        .result {
+            background: #e8f5e8;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🤖 AI Form Filler - No More Manual Entry!</h1>
+
+    <div class="demo-section">
+        <h2>🎯 NEW: AI Form Filler Feature</h2>
+        <p>The brand new <strong>"AI Form Filler"</strong> tab lets you paste or type interaction details, and AI automatically extracts and fills ALL form fields instantly!</p>
+
+        <div style="background: #e8f5e8; padding: 15px; border-radius: 8px; margin: 15px 0;">
+            <strong>🚀 How to Use:</strong>
+            <ol style="margin: 10px 0 0 20px;">
+                <li>Go to the <strong>"AI Form Filler"</strong> tab (new!)</li>
+                <li>Paste or type your interaction details</li>
+                <li>Click <strong>"Process & Auto-Fill Form"</strong></li>
+                <li>Watch as AI fills the structured form automatically!</li>
+                <li>Review and submit from the "Structured Form" tab</li>
+            </ol>
+        </div>
+
+        <p><strong>💡 No more manual form filling!</strong> Just describe your HCP interaction and let AI do the rest.</p>
+    </div>
+
+    <div class="demo-section">
+        <h2>💬 Example Conversations</h2>
+
+        <div class="example">
+            <strong>Input:</strong> "I just met with Dr. Sarah Johnson, a cardiologist at City Hospital. We discussed Product A clinical trial results - very positive feedback! The meeting lasted about 45 minutes."
+        </div>
+        <div class="result">
+            <strong>AI Extracts & Auto-Fills:</strong>
+            <ul>
+                <li>HCP Name: Dr. Sarah Johnson</li>
+                <li>Specialty: Cardiology</li>
+                <li>Interaction Type: In Person</li>
+                <li>Location: City Hospital</li>
+                <li>Duration: 45 minutes</li>
+                <li>Notes: [Full conversation text]</li>
+            </ul>
+        </div>
+
+        <div class="example">
+            <strong>Input:</strong> "Called Dr. Martinez, oncologist at Regional Cancer Center. Talked about Treatment Y and patient outcomes. He had some concerns about side effects but overall interested."
+        </div>
+        <div class="result">
+            <strong>AI Extracts & Auto-Fills:</strong>
+            <ul>
+                <li>HCP Name: Dr. Martinez</li>
+                <li>Specialty: Oncology</li>
+                <li>Interaction Type: Phone</li>
+                <li>Location: Regional Cancer Center</li>
+                <li>Notes: [Full conversation text]</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>🚀 Try It Live</h2>
+        <p><a href="http://localhost:3000" target="_blank" style="color: #0066cc; text-decoration: none; font-weight: bold;">Open the AI-First CRM System →</a></p>
+        <p><strong>🎯 New Feature:</strong> Navigate to the <strong>"AI Form Filler"</strong> tab and paste interaction details to see instant auto-fill!</p>
+        <p><strong>💬 Alternative:</strong> Use the "Chat-Based Logging" tab for conversational input that also auto-fills forms.</p>
+    </div>
+
+    <div class="demo-section">
+        <h2>🛠️ AI Extraction Capabilities</h2>
+        <ul>
+            <li><strong>HCP Names:</strong> Recognizes "Dr.", "Doctor", names after keywords</li>
+            <li><strong>Specialties:</strong> Cardiology, Oncology, Dermatology, etc.</li>
+            <li><strong>Interaction Types:</strong> In-person, phone, video, email</li>
+            <li><strong>Locations:</strong> Hospitals, clinics, centers, offices</li>
+            <li><strong>Duration:</strong> Extracts time in minutes</li>
+            <li><strong>Products:</strong> Recognizes product mentions</li>
+            <li><strong>Sentiment:</strong> Positive, negative, or neutral tone</li>
+        </ul>
+    </div>
+</body>
+
+</html>
